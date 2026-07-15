@@ -1,0 +1,26 @@
+{
+  "name": "devsuite",
+  "version": "1.0.0",
+  "description": "Premium local-first developer utility workspace.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "keywords": [
+    "developer-tools",
+    "json-formatter",
+    "jwt-debugger",
+    "regex-tester",
+    "color-converter",
+    "glassmorphism",
+    "epoch-converter",
+    "hashing-tool"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "vite": "^5.2.0"
+  }
+}

@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevSuite // Local-First Developer Workspace</title>
+    <!-- Inter Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Background Accents -->
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m18 16 4-4-4-4"></path><path d="m6 8-4 4 4 4"></path><path d="m14.5 4-5 16"></path></svg>
+                    <span>Dev<span class="highlight">Suite</span></span>
+                </div>
+                <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle Sidebar">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+                </button>
+            </div>
+
+            <nav class="sidebar-menu">
+                <button class="nav-item active" data-tool="json">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                    <span>JSON Formatter</span>
+                </button>
+                <button class="nav-item" data-tool="jwt">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                    <span>JWT Debugger</span>
+                </button>
+                <button class="nav-item" data-tool="regex">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+                    <span>RegEx Sandbox</span>
+                </button>
+                <button class="nav-item" data-tool="transcoder">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><polyline points="7 23 3 19 7 15"></polyline><path d="M21 13v2a4 4 0 0 1-4 4H3"></path></svg>
+                    <span>Base64 & URL</span>
+                </button>
+                <button class="nav-item" data-tool="hash">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"></path></svg>
+                    <span>Crypto Hashes</span>
+                </button>
+                <button class="nav-item" data-tool="epoch">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                    <span>Epoch Converter</span>
+                </button>
+                <button class="nav-item" data-tool="color">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 14.7255 3.09032 17.1962 4.85857 19C5.03345 19.1749 5.0999 19.4344 5.02347 19.6637C4.8516 20.1792 4.70823 20.7229 4.6041 21.2872C4.54452 21.6101 4.78768 21.9056 5.11478 21.9213C5.59011 21.9442 6.07195 21.922 6.55189 21.8549C6.81531 21.8181 7.07062 21.9546 7.20235 22.1802C8.5833 24.545 10.372 24.9774 12 22Z"></path><circle cx="7.5" cy="10.5" r="1.5"></circle><circle cx="11.5" cy="7.5" r="1.5"></circle><circle cx="16.5" cy="9.5" r="1.5"></circle><circle cx="15.5" cy="14.5" r="1.5"></circle></svg>
+                    <span>Color Studio</span>
+                </button>
+                <button class="nav-item" data-tool="glass">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line><line x1="15" y1="3" x2="15" y2="21"></line><line x1="3" y1="9" x2="21" y2="9"></line><line x1="3" y1="15" x2="21" y2="15"></line></svg>
+                    <span>Glass Generator</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button class="cmd-shortcut-btn" id="openCmdPaletteBtn">
+                    <span>Press</span> <kbd>Ctrl</kbd> + <kbd>K</kbd>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <main class="workspace">
+            <header class="workspace-header">
+                <h1 id="activeToolTitle">JSON Formatter</h1>
+                <p id="activeToolDescription">Beautify, validate, and minify your JSON data structures.</p>
+            </header>
+
+            <div class="tool-content">
+                <!-- ==================== 1. JSON FORMATTER ==================== -->
+                <div class="tool-panel active" id="panel-json">
+                    <div class="toolbar">
+                        <div class="toolbar-group">
+                            <label for="json-tab-size">Indent:</label>
+                            <select id="json-tab-size" class="custom-select">
+                                <option value="2" selected>2 Spaces</option>
+                                <option value="4">4 Spaces</option>
+                                <option value="tab">1 Tab</option>
+                            </select>
+                        </div>
+                        <div class="toolbar-group">
+                            <button id="btn-json-format" class="btn btn-primary">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                                Format
+                            </button>
+                            <button id="btn-json-minify" class="btn">Minify</button>
+                            <button id="btn-json-clear" class="btn">Clear</button>
+                        </div>
+                    </div>
+
+                    <div class="editor-grid">
+                        <div class="editor-container">
+                            <div class="editor-header">
+                                <span>Input JSON</span>
+                                <button class="btn-icon" data-copy="json-input" title="Copy input">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                                </button>
+                            </div>
+                            <textarea id="json-input" class="code-editor" placeholder='Paste your raw JSON here... e.g. {"name":"DevSuite","version":1.0,"features":["formatting","debugging"]}'></textarea>
+                        </div>
+                        <div class="editor-container">
+                            <div class="editor-header">
+                                <span>Output JSON</span>
+                                <button class="btn-icon" data-copy="json-output" title="Copy output">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                                </button>
+                            </div>
+                            <textarea id="json-output" class="code-editor readonly" readonly placeholder="Formatted output will appear here..."></textarea>
+                        </div>
+                    </div>
+                    <div id="json-error" class="error-badge hidden"></div>
+                </div>
+
+                <!-- ==================== 2. JWT DEBUGGER ==================== -->
+                <div class="tool-panel" id="panel-jwt">
+                    <div class="editor-grid">
+                        <div class="editor-container">
+                            <div class="editor-header">
+                                <span>Encoded Token (JWT)</span>
+                                <button class="btn-icon" data-copy="jwt-input" title="Copy Encoded">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                                </button>
+                            </div>
+                            <textarea id="jwt-input" class="code-editor" placeholder="Paste your encoded JWT token here..."></textarea>
+                            <div id="jwt-status-badge" class="jwt-badge hidden"></div>
+                        </div>
+                        
+                        <div class="jwt-decoded-column">
+                            <div class="editor-container">
+                                <div class="editor-header">
+                                    <span>Header (Algorithm & Type)</span>
+                                    <button class="btn-icon" data-copy="jwt-header" title="Copy Header">
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                                    </button>
+                                </div>
+                                <textarea id="jwt-header" class="code-editor readonly" readonly placeholder="Header JSON..."></textarea>
+                            </div>
+                            
+                            <div class="editor-container">
+                                <div class="editor-header">
+                                    <span>Payload (Data & Claims)</span>
+                                    <button class="btn-icon" data-copy="jwt-payload" title="Copy Payload">
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                                    </button>
+                                </div>
+                                <textarea id="jwt-payload" class="code-editor readonly" readonly placeholder="Payload JSON..."></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==================== 3. REGEX SANDBOX ==================== -->
+                <div class="tool-panel" id="panel-regex">
+                    <div class="regex-controls card">
+                        <div class="regex-input-group">
+                            <span class="regex-slash">/</span>
+                            <input type="text" id="regex-pattern" placeholder="Enter regular expression pattern..." value="[a-zA-Z0-9]+">
+                            <span class="regex-slash">/</span>
+                            <div class="regex-flags">
+                                <label class="flag-label"><input type="checkbox" id="flag-g" checked><span>g</span></label>
+                                <label class="flag-label"><input type="checkbox" id="flag-i"><span>i</span></label>
+                                <label class="flag-label"><input type="checkbox" id="flag-m"><span>m</span></label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="editor-grid">
+                        <div class="editor-container">
+                            <div class="editor-header">
+                                <span>Test Subject Text</span>
+                            </div>
+                            <textarea id="regex-text" class="code-editor" placeholder="Type or paste sample text here to test matches..."></textarea>
+                        </div>
+                        <div class="editor-container">
+                            <div class="editor-header">
+                                <span>Regex Output (Match Analysis)</span>
+                            </div>
+                            <div class="regex-output-container">
+                                <div id="regex-highlighted-preview" class="highlighted-preview-box"></div>
+                                <div id="regex-match-details" class="regex-details-panel">
+                                    <div class="detail-placeholder">No matches yet. Add a pattern and test text.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==================== 4. BASE64 & URL TRANSCODER ==================== -->
+                <div class="tool-panel" id="panel-transcoder">
+                    <div class="toolbar">
+                        <div class="toolbar-group">
+                            <button id="btn-transcoder-enc-b64" class="btn btn-primary">Base64 Encode</button>
+                            <button id="btn-transcoder-dec-b64" class="btn">Base64 Decode</button>
+                            <button id="btn-transcoder-enc-url" class="btn btn-primary">URL Encode</button>
+                            <button id="btn-transcoder-dec-url" class="btn">URL Decode</button>
+                        </div>
+                        <div class="toolbar-group">
+                            <button id="btn-transcoder-clear" class="btn">Clear</button>
+                        </div>
+                    </div>
+
+                    <div class="editor-grid">
+                        <div class="editor-container">
+                            <div class="editor-header">
+                                <span>Input Text</span>
+                            </div>
+                            <textarea id="transcoder-input" class="code-editor" placeholder="Type text here to convert..."></textarea>
+                        </div>
+                        <div class="editor-container">
+                            <div class="editor-header">
+                                <span>Result Output</span>
+                                <button class="btn-icon" data-copy="transcoder-output" title="Copy result">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                                </button>
+                            </div>
+                            <textarea id="transcoder-output" class="code-editor readonly" readonly placeholder="Output string will appear here..."></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==================== 5. CRYPTO HASHES ==================== -->
+                <div class="tool-panel" id="panel-hash">
+                    <div class="hash-input-bar card">
+                        <div class="tab-selectors">
+                            <button class="hash-tab-btn active" data-hash-mode="text">Hash Text Input</button>
+                            <button class="hash-tab-btn" data-hash-mode="file">Hash Local File</button>
+                        </div>
+
+                        <div id="hash-text-container" class="hash-mode-container active">
+                            <textarea id="hash-text-input" class="code-editor inline-input" placeholder="Type text to dynamically calculate cryptographic hashes..."></textarea>
+                        </div>
+
+                        <div id="hash-file-container" class="hash-mode-container">
+                            <div class="file-dropzone" id="fileDropzone">
+                                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                                <p>Drag & drop a file here, or <span class="file-browse-link">browse files</span></p>
+                                <span class="file-name-label" id="fileNameLabel"></span>
+                                <input type="file" id="hash-file-input" class="hidden">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="hash-results-table card">
+                        <div class="hash-row">
+                            <div class="hash-algo">MD5</div>
+                            <div class="hash-value" id="hash-md5">-</div>
+                            <button class="btn-icon" data-copy="hash-md5" title="Copy MD5 hash">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                            </button>
+                        </div>
+                        <div class="hash-row">
+                            <div class="hash-algo">SHA-1</div>
+                            <div class="hash-value" id="hash-sha1">-</div>
+                            <button class="btn-icon" data-copy="hash-sha1" title="Copy SHA-1 hash">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                            </button>
+                        </div>
+                        <div class="hash-row">
+                            <div class="hash-algo">SHA-256</div>
+                            <div class="hash-value" id="hash-sha256">-</div>
+                            <button class="btn-icon" data-copy="hash-sha256" title="Copy SHA-256 hash">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                            </button>
+                        </div>
+                        <div class="hash-row">
+                            <div class="hash-algo">SHA-512</div>
+                            <div class="hash-value" id="hash-sha512">-</div>
+                            <button class="btn-icon" data-copy="hash-sha512" title="Copy SHA-512 hash">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==================== 6. EPOCH CONVERTER ==================== -->
+                <div class="tool-panel" id="panel-epoch">
+                    <div class="epoch-hero card">
+                        <div class="clock-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                        </div>
+                        <div class="epoch-hero-text">
+                            <div class="label">Current Unix Epoch Timestamp</div>
+                            <div class="timestamp-display" id="current-epoch-val">0000000000</div>
+                        </div>
+                        <button class="btn" id="btn-epoch-copy-now">Copy Timestamp</button>
+                    </div>
+
+                    <div class="converter-box-grid">
+                        <div class="card converter-card">
+                            <h3>Epoch to Human Date</h3>
+                            <div class="input-inline">
+                                <input type="number" id="epoch-input-val" placeholder="e.g. 1784025600">
+                                <button id="btn-epoch-to-date" class="btn btn-primary">Convert</button>
+                            </div>
+                            <div class="result-box mt-4">
+                                <div class="result-label">Human Date (Local Time)</div>
+                                <div class="result-text" id="epoch-to-date-local">-</div>
+                            </div>
+                            <div class="result-box">
+                                <div class="result-label">UTC Time</div>
+                                <div class="result-text" id="epoch-to-date-utc">-</div>
+                            </div>
+                        </div>
+
+                        <div class="card converter-card">
+                            <h3>Human Date to Epoch</h3>
+                            <div class="input-inline">
+                                <input type="datetime-local" id="date-input-val">
+                                <button id="btn-date-to-epoch" class="btn btn-primary">Convert</button>
+                            </div>
+                            <div class="result-box mt-4">
+                                <div class="result-label">Unix Timestamp (Seconds)</div>
+                                <div class="result-text clickable" id="date-to-epoch-sec">-</div>
+                            </div>
+                            <div class="result-box">
+                                <div class="result-label">Milliseconds</div>
+                                <div class="result-text clickable" id="date-to-epoch-ms">-</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==================== 7. COLOR SPACE STUDIO ==================== -->
+                <div class="tool-panel" id="panel-color">
+                    <div class="color-studio-grid">
+                        <div class="card color-inputs-panel">
+                            <h3>Color Converters</h3>
+                            
+                            <div class="color-input-item">
+                                <label for="color-hex">HEX</label>
+                                <div class="color-input-row">
+                                    <input type="text" id="color-hex" value="#6366f1" placeholder="#6366f1">
+                                    <button class="btn-icon" data-copy="color-hex"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>
+                                </div>
+                            </div>
+
+                            <div class="color-input-item">
+                                <label for="color-rgb">RGB</label>
+                                <div class="color-input-row">
+                                    <input type="text" id="color-rgb" value="rgb(99, 102, 241)" placeholder="rgb(99, 102, 241)">
+                                    <button class="btn-icon" data-copy="color-rgb"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>
+                                </div>
+                            </div>
+
+                            <div class="color-input-item">
+                                <label for="color-hsl">HSL</label>
+                                <div class="color-input-row">
+                                    <input type="text" id="color-hsl" value="hsl(239, 84%, 67%)" placeholder="hsl(239, 84%, 67%)">
+                                    <button class="btn-icon" data-copy="color-hsl"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>
+                                </div>
+                            </div>
+
+                            <div class="color-input-item">
+                                <label for="color-oklch">OKLCH (CSS Modern)</label>
+                                <div class="color-input-row">
+                                    <input type="text" id="color-oklch" value="oklch(0.58 0.23 268)" placeholder="oklch(0.58 0.23 268)">
+                                    <button class="btn-icon" data-copy="color-oklch"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>
+                                </div>
+                            </div>
+
+                            <div class="color-picker-wrapper">
+                                <label for="color-picker-input">Pick Visual Color:</label>
+                                <input type="color" id="color-picker-input" value="#6366f1">
+                            </div>
+                        </div>
+
+                        <div class="card color-preview-panel">
+                            <h3>Preview & Accessibility</h3>
+                            <div class="color-preview-card" id="color-preview-block">
+                                <div class="preview-text" id="color-preview-text">The quick brown fox jumps over the lazy dog.</div>
+                            </div>
+                            
+                            <div class="contrast-checker">
+                                <h4>WCAG Contrast Validation</h4>
+                                <div class="contrast-row">
+                                    <div class="contrast-ratio-badge" id="contrast-ratio-val">4.5:1</div>
+                                    <div class="contrast-status">
+                                        <div class="status-indicator" id="contrast-aa-normal">
+                                            <span class="status-dot"></span> AA Normal Text
+                                        </div>
+                                        <div class="status-indicator" id="contrast-aaa-normal">
+                                            <span class="status-dot"></span> AAA Normal Text
+                                        </div>
+                                        <div class="status-indicator" id="contrast-aa-large">
+                                            <span class="status-dot"></span> AA Large Text
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==================== 8. GLASSMORPHISM GENERATOR ==================== -->
+                <div class="tool-panel" id="panel-glass">
+                    <div class="glass-layout-grid">
+                        <div class="card glass-controls-panel">
+                            <h3>Glass Settings</h3>
+
+                            <div class="slider-group">
+                                <div class="slider-header">
+                                    <label for="glass-blur">Blur Radius</label>
+                                    <span class="slider-val" id="val-glass-blur">12px</span>
+                                </div>
+                                <input type="range" id="glass-blur" min="0" max="40" value="12">
+                            </div>
+
+                            <div class="slider-group">
+                                <div class="slider-header">
+                                    <label for="glass-opacity">Background Opacity</label>
+                                    <span class="slider-val" id="val-glass-opacity">0.15</span>
+                                </div>
+                                <input type="range" id="glass-opacity" min="0" max="100" value="15">
+                            </div>
+
+                            <div class="slider-group">
+                                <div class="slider-header">
+                                    <label for="glass-border-opacity">Border Opacity</label>
+                                    <span class="slider-val" id="val-glass-border-opacity">0.2</span>
+                                </div>
+                                <input type="range" id="glass-border-opacity" min="0" max="100" value="20">
+                            </div>
+
+                            <div class="slider-group">
+                                <div class="slider-header">
+                                    <label for="glass-shadow">Shadow Strength</label>
+                                    <span class="slider-val" id="val-glass-shadow">0.25</span>
+                                </div>
+                                <input type="range" id="glass-shadow" min="0" max="100" value="25">
+                            </div>
+
+                            <div class="slider-group">
+                                <div class="slider-header">
+                                    <label for="glass-hue">Background Tint Hue</label>
+                                    <span class="slider-val" id="val-glass-hue">240°</span>
+                                </div>
+                                <input type="range" id="glass-hue" min="0" max="360" value="240">
+                            </div>
+
+                            <div class="slider-group">
+                                <div class="slider-header">
+                                    <label for="glass-saturation">Background Tint Saturation</label>
+                                    <span class="slider-val" id="val-glass-saturation">15%</span>
+                                </div>
+                                <input type="range" id="glass-saturation" min="0" max="100" value="15">
+                            </div>
+                        </div>
+
+                        <div class="glass-preview-panel">
+                            <div class="glass-playground-bg">
+                                <div class="play-orb orb-1"></div>
+                                <div class="play-orb orb-2"></div>
+                                <div class="play-orb orb-3"></div>
+                                
+                                <div class="glass-card-preview" id="glass-card">
+                                    <h3>Glassmorphic Card</h3>
+                                    <p>Tweak the sliders in the left panel to design your own modern transparent web UI components.</p>
+                                </div>
+                            </div>
+
+                            <div class="card glass-code-card">
+                                <div class="editor-header">
+                                    <span>CSS Code</span>
+                                    <button class="btn-icon" data-copy="glass-css-output" title="Copy CSS rules">
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                                    </button>
+                                </div>
+                                <pre><code id="glass-css-output" class="code-block-css"></code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Command Palette Dialog -->
+    <div class="cmd-palette-overlay" id="cmdPalette">
+        <div class="cmd-palette-modal">
+            <div class="cmd-search-bar">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                <input type="text" id="cmdSearchInput" placeholder="Search tools... (Type name or press Escape to close)" autocomplete="off">
+            </div>
+            <div class="cmd-results" id="cmdResultsList">
+                <!-- Dynamically populated -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Global Toast Notification -->
+    <div id="toastNotification" class="toast hidden">Copied to clipboard!</div>
+
+    <script src="app.js"></script>
+</body>
+</html>
