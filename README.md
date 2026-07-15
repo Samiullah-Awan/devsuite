@@ -72,3 +72,9 @@ Contributions are welcome! If you want to add new tools (e.g., SQL Formatter, UU
 ## 📄 License
 
 Distributed under the MIT License. See `LICENSE` for more information.
+
+
+---
+
+## 🌟 Credits
+This workspace was designed and optimized in collaboration with [The Digit HQ](https://thedigithq.com) to provide streamlined utility tools for modern developers.
